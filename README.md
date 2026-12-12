@@ -1,38 +1,67 @@
-# Farid Nurulu - Personal Portfolio
+# Farid Nurulu Portfolio
 
-A responsive, static portfolio website built with HTML, CSS, and JavaScript. It is prepared for GitHub Pages and includes a home page, about page, projects page, and a small browser game.
+Live site: https://nurulufarid.github.io
+
+I am Farid Nurulu, and this personal portfolio is for SITE 1101 Project 04.
 
 ## Pages
 
-- `index.html` - Home
-- `about.html` - About
-- `projects.html` - Projects
-- `game.html` - Game
+- **Home**: An introduction to my portfolio and cybersecurity background.
+- **About**: My path into cybersecurity, education, skills, experience, interests and goals.
+- **Projects**: Three project cards with descriptions and YouTube links.
+- **Game**: The "Defend the Network" gamified resume, featuring the security cat Muiza.
 
-## Development
+## Features
 
-Open `index.html` directly in a browser or serve the repository with a local static server:
+- Dark SOC-style theme with a cyan accent
+- Animated page titles and section reveals
+- Responsive layout and mobile navigation
+- "Defend the Network" gamified resume
+- Security cat side quest
+
+## Technologies
+
+- HTML
+- CSS
+- JavaScript
+- GitHub Pages
+
+## File Structure
+
+```text
+.
+├── index.html
+├── about.html
+├── projects.html
+├── game.html
+├── README.md
+├── css/
+│   ├── style.css
+│   └── game.css
+├── js/
+│   ├── main.js
+│   ├── animations.js
+│   ├── game.js
+│   ├── stages.js
+│   └── resume-data.js
+└── images/
+    ├── profile.jpg
+    ├── profile.jpeg
+    ├── about.jpg
+    ├── about.jpeg
+    ├── cat.jpeg
+    ├── project1.png
+    ├── project2.png
+    ├── project3.png
+    └── .gitkeep
+```
+
+## Run Locally
 
 ```powershell
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Open http://localhost:8000 in a browser.
 
-## Structure
-
-- `css/style.css` - Shared layout and component styles
-- `js/main.js` - Shared navigation behavior
-- `js/animations.js` - Typing, scramble, reveal, and progress animations
-- `js/game.js` - Game page logic
-- `images/` - Image assets
-
-## Placeholder edits
-
-Bracketed placeholders in the HTML files are ready to replace directly.
-
-- `index.html` contains the introduction, profile image reference, and hero content.
-- `projects.html` contains repeated project cards for `images/project1.png`, `images/project2.png`, and `images/project3.png`.
-- `about.html` contains biography, education, skill, activity, interest, goals, and resume placeholders.
-
-Edit the phrase list at the top of `js/animations.js` to change the hero typing animation.
+This site was built with the VS Code AI agent for the course.
