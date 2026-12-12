@@ -56,12 +56,6 @@ I am Farid Nurulu, and this personal portfolio is for SITE 1101 Project 04.
     └── .gitkeep
 ```
 
-## Run Locally
 
-```powershell
-python -m http.server 8000
-```
-
-Open http://localhost:8000 in a browser.
 
 This site was built with the VS Code AI agent for the course.
