@@ -24,6 +24,27 @@ document.addEventListener("DOMContentLoaded", () => {
         navLinks.classList.remove("is-open");
         navToggle.setAttribute("aria-expanded", "false");
       }
+
+      document.querySelectorAll(".media-frame img").forEach((image) => {
+        const fallback = image.parentElement.querySelector(".asset-fallback");
+        const revealImage = () => {
+          image.classList.add("is-hidden");
+          if (fallback) fallback.classList.remove("is-hidden");
+        };
+
+        const hideFallback = () => {
+          image.classList.remove("is-hidden");
+          if (fallback) fallback.classList.add("is-hidden");
+        };
+
+        image.addEventListener("error", revealImage);
+        image.addEventListener("load", hideFallback);
+        if (image.complete && image.naturalWidth === 0) {
+          revealImage();
+        } else if (image.complete) {
+          hideFallback();
+        }
+      });
     });
   }
 });

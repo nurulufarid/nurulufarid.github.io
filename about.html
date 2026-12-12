@@ -11,9 +11,9 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <nav class="nav container" aria-label="Primary navigation">
-        <a class="nav-brand" href="index.html" aria-label="Portfolio home">FN</a>
+        <a class="nav-brand" href="index.html" aria-label="Portfolio home">farid_nurulu<span class="terminal-cursor" aria-hidden="true"></span></a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-          <span class="nav-toggle-label">Menu</span>
+          <span class="nav-toggle-label">menu</span>
         </button>
         <div class="nav-links" id="nav-links">
           <a href="index.html" data-nav="home">Home</a>
@@ -23,27 +23,134 @@
         </div>
       </nav>
     </header>
+
     <main id="main-content">
-      <section class="page-header container">
-        <p class="eyebrow">About</p>
-        <h1>Background and interests</h1>
+      <header class="page-header container">
+        <p class="section-kicker">/about</p>
+        <h1 class="scramble-on-view" data-scramble>About me</h1>
+      </header>
+
+      <section class="section container reveal" aria-labelledby="who-heading">
+        <div class="section-heading">
+          <p class="section-kicker">01 / profile</p>
+          <h2 id="who-heading" class="scramble-on-view" data-scramble>Who I am</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>[Write a bio paragraph here]</p>
+            <p>[Write another bio paragraph here]</p>
+          </div>
+          <div class="about-photo">
+            <div class="media-frame">
+              <img src="images/about.jpg" alt="[Portrait of Farid Nurulu for the about section]">
+              <div class="asset-fallback is-hidden">Add photo: images/about.jpg</div>
+            </div>
+          </div>
+        </div>
       </section>
-      <section class="section container content-layout">
-        <article class="content-card">
-          <h2>About me</h2>
-          <p>Personal introduction placeholder.</p>
-          <p>Education, goals, and interests placeholder.</p>
-        </article>
-        <aside class="content-card" aria-labelledby="details-title">
-          <h2 id="details-title">Details</h2>
-          <dl class="details-list">
-            <div><dt>Location</dt><dd>Placeholder</dd></div>
-            <div><dt>Course</dt><dd>Placeholder</dd></div>
-            <div><dt>Focus</dt><dd>Placeholder</dd></div>
-          </dl>
-        </aside>
+
+      <section class="section container reveal" aria-labelledby="education-heading">
+        <div class="section-heading">
+          <p class="section-kicker">02 / education</p>
+          <h2 id="education-heading" class="scramble-on-view" data-scramble>Education</h2>
+        </div>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <p class="timeline-meta">[Years]</p>
+            <h3>DIV Academy, Baku</h3>
+            <p>Cybersecurity (SOC / Blue Team track)</p>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-meta">[Years]</p>
+            <h3>[Institution name]</h3>
+            <p>[Program name]</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section container reveal" aria-labelledby="skills-heading">
+        <div class="section-heading">
+          <p class="section-kicker">03 / tools</p>
+          <h2 id="skills-heading" class="scramble-on-view" data-scramble>Skills</h2>
+        </div>
+        <div class="skill-groups">
+          <article class="skill-category">
+            <h3>SIEM</h3>
+            <div class="chip-row"><span class="skill-chip">[Tool name]</span></div>
+          </article>
+          <article class="skill-category">
+            <h3>EDR/XDR</h3>
+            <div class="chip-row"><span class="skill-chip">[Tool name]</span></div>
+          </article>
+          <article class="skill-category">
+            <h3>Network Security</h3>
+            <div class="chip-row"><span class="skill-chip">[Tool name]</span></div>
+          </article>
+          <article class="skill-category">
+            <h3>PAM</h3>
+            <div class="chip-row"><span class="skill-chip">[Tool name]</span></div>
+          </article>
+          <article class="skill-category">
+            <h3>Endpoint Security</h3>
+            <div class="chip-row"><span class="skill-chip">[Tool name]</span></div>
+          </article>
+          <article class="skill-category">
+            <h3>Other tools</h3>
+            <div class="chip-row"><span class="skill-chip">[Tool name]</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container reveal" aria-labelledby="experience-heading">
+        <div class="section-heading">
+          <p class="section-kicker">04 / practice</p>
+          <h2 id="experience-heading" class="scramble-on-view" data-scramble>Experience and activities</h2>
+        </div>
+        <div class="card-grid">
+          <article class="activity-card">
+            <h3>[Lab title]</h3>
+            <p>[Lab description]</p>
+          </article>
+          <article class="activity-card">
+            <h3>[Course title]</h3>
+            <p>[Course description]</p>
+          </article>
+          <article class="activity-card">
+            <h3>[Certification title]</h3>
+            <p>[Certification description]</p>
+          </article>
+          <article class="activity-card">
+            <h3>[Activity title]</h3>
+            <p>[Activity description]</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container reveal" aria-labelledby="interests-heading">
+        <div class="section-heading">
+          <p class="section-kicker">05 / interests</p>
+          <h2 id="interests-heading" class="scramble-on-view" data-scramble>Interests</h2>
+        </div>
+        <div class="interest-grid">
+          <article class="interest-card"><p>[Interest]</p></article>
+          <article class="interest-card"><p>[Interest]</p></article>
+          <article class="interest-card"><p>[Interest]</p></article>
+        </div>
+      </section>
+
+      <section class="section container reveal" aria-labelledby="goals-heading">
+        <div class="section-heading">
+          <p class="section-kicker">06 / direction</p>
+          <h2 id="goals-heading" class="scramble-on-view" data-scramble>Goals</h2>
+        </div>
+        <div class="goals-block">
+          <p>[Write your goals here]</p>
+        </div>
+        <!-- Replace # with a resume file link when available. -->
+        <a class="button resume-button" href="#" aria-disabled="true" tabindex="-1">Download resume</a>
       </section>
     </main>
+
     <footer class="site-footer">
       <div class="container footer-content">
         <p>&copy; <span data-current-year></span> Farid Nurulu</p>
@@ -53,5 +160,6 @@
       </div>
     </footer>
     <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
   </body>
 </html>
