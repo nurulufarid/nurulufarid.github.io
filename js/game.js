@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { id: "experience", name: "Domain Controller", rect: [1, 9, 7, 4], door: [4, 8], dossier: "Experience" }
   ];
 
-  const cat = { x: 22, y: 12 };
+  const cat = { x: 13, y: 12 };
   const state = {
     solved: [],
     score: 0,
@@ -112,6 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function isWalkable(tileX, tileY) {
     if (tileX < 0 || tileY < 0 || tileX >= 24 || tileY >= 14) return false;
+    if (tileX === cat.x && tileY === cat.y) return true;
     if (tileX === cat.x && tileY === cat.y) return true;
 
     for (const room of roomDefinitions) {
@@ -230,12 +231,12 @@ document.addEventListener("DOMContentLoaded", () => {
         closeModal();
         if (state.solved.length === 5) showFinal();
       },
-      wrong: () => {
+      wrong: (hintText) => {
         state.score = Math.max(0, state.score - 5);
         saveProgress();
         updateHUD();
-        const hint = modalContent.querySelector("#log-hint");
-        if (hint) hint.textContent = "Look for one source IP failing repeatedly in a short time.";
+        const hint = modalContent.querySelector("#log-hint, .hint-area");
+        if (hint) hint.textContent = hintText || "Look for one source IP failing repeatedly in a short time.";
         announce(`Incorrect. 5 points deducted. Score ${state.score}.`);
       }
     });
@@ -524,9 +525,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector("#play-again").addEventListener("click", () => {
     state.solved = [];
     state.score = 0;
-    state.catMet = false;
-    state.catPetted = false;
-    state.catPets = 0;
     state.player.x = 12;
     state.player.y = 13;
     saveProgress();
