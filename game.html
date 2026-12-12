@@ -6,6 +6,7 @@
     <meta name="description" content="A small portfolio game">
     <title>Game | Farid Nurulu</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
   </head>
   <body data-page="game">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -23,22 +24,108 @@
         </div>
       </nav>
     </header>
-    <main id="main-content">
-      <section class="page-header container">
-        <p class="eyebrow">Play</p>
-        <h1>Color Catch</h1>
-      </section>
-      <section class="section container game-section" aria-label="Color Catch game">
-        <div class="game-panel">
-          <div class="game-status">
-            <p>Score: <strong id="score">0</strong></p>
-            <p>Time: <strong id="time">30</strong>s</p>
+    <main id="main-content" class="game-main">
+      <section class="game-shell container" aria-label="Defend the Network game">
+        <div class="hud" aria-label="Game status">
+          <div class="hud-threat">
+            <span class="hud-label">Threat level</span>
+            <div class="threat-track" role="progressbar" aria-label="Threat level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <span id="threat-bar"></span>
+            </div>
+            <strong id="threat-value">100%</strong>
           </div>
-          <button class="game-target" id="game-target" type="button" aria-label="Start game">Start</button>
-          <p class="game-message" id="game-message" aria-live="polite">Select Start to begin.</p>
+          <div class="hud-stat"><span class="hud-label">Score</span><strong id="game-score">0</strong></div>
+          <div class="hud-stat"><span class="hud-label">Rank</span><strong id="game-rank">Junior Analyst</strong></div>
+          <div class="hud-stat"><span class="hud-label">Rooms</span><strong id="rooms-secured">0/5</strong></div>
+          <div class="cat-status" id="cat-status" aria-label="Security cat not met"><span aria-hidden="true">CAT</span></div>
+        </div>
+
+        <div class="game-layout">
+          <div class="map-column">
+            <div class="map-frame">
+              <canvas id="network-canvas" width="960" height="560" role="img" aria-label="Top-down map of a company network"></canvas>
+              <div id="door-prompt" class="door-prompt" hidden></div>
+              <div id="cat-speech" class="cat-speech" hidden>Meow. I am Muiza. Press E to meet me.</div>
+            </div>
+            <div class="mobile-controls" aria-label="Touch controls">
+              <div class="d-pad">
+                <button type="button" data-direction="up" aria-label="Move up">&#9650;</button>
+                <button type="button" data-direction="left" aria-label="Move left">&#9664;</button>
+                <button type="button" data-direction="down" aria-label="Move down">&#9660;</button>
+                <button type="button" data-direction="right" aria-label="Move right">&#9654;</button>
+              </div>
+              <button id="action-button" class="action-button" type="button">Enter room</button>
+            </div>
+          </div>
+
+          <aside class="dossier" aria-label="Resume dossier">
+            <div class="dossier-header">
+              <span>DOSSIER</span>
+              <button id="reset-progress" type="button">Reset progress</button>
+            </div>
+            <div id="dossier-list"></div>
+            <button id="skip-resume" class="button dossier-skip" type="button">Skip to resume</button>
+          </aside>
         </div>
       </section>
     </main>
+
+    <div id="intro-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <div class="overlay-panel intro-panel">
+        <p class="overlay-kicker">&gt; SOC_ALERT</p>
+        <h1 id="intro-title">Alert: multiple systems compromised. Secure the network.</h1>
+        <p>Move with WASD or arrow keys. Press E or Enter to interact.</p>
+        <p>Side quest: find Muiza, the security cat (+10 points)</p>
+        <div class="overlay-actions">
+          <button id="start-game" class="button" type="button">Start</button>
+          <button id="intro-skip" class="button button-secondary" type="button">Skip to resume</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-panel">
+        <button id="modal-close" class="modal-close" type="button" aria-label="Close">&times;</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <div id="resume-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="resume-title" hidden>
+      <div class="overlay-panel resume-panel">
+        <div class="resume-header">
+          <h1 id="resume-title">Full resume</h1>
+          <button id="resume-close" type="button" aria-label="Close full resume">&times;</button>
+        </div>
+        <div id="resume-content"></div>
+        <button id="resume-meet-cat" class="button button-secondary" type="button">Meet the security cat</button>
+      </div>
+    </div>
+
+    <div id="final-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="final-title" hidden>
+      <div class="overlay-panel final-panel">
+        <p class="overlay-kicker">SYSTEM STATUS: SECURED</p>
+        <h1 id="final-title">Network secured</h1>
+        <div class="final-grid">
+          <div class="cat-photo-wrap">
+            <img src="images/cat.jpeg" alt="My cat, the head of security" width="600" height="600">
+            <div class="asset-fallback" hidden>Add photo: images/cat.jpeg</div>
+            <p>Muiza, the head of security, approves.</p>
+          </div>
+          <div>
+            <p>Score: <strong id="final-score">0</strong></p>
+            <p>Rank: <strong id="final-rank">Security Architect</strong></p>
+            <div class="overlay-actions final-actions">
+              <button id="final-resume" class="button" type="button">Open full resume</button>
+              <a class="button button-secondary" href="projects.html">View projects</a>
+              <a class="button button-secondary" href="https://github.com/nurulufarid/nurulufarid.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <button id="play-again" class="button button-secondary" type="button">Play again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-announcer" class="sr-only" aria-live="polite"></div>
     <footer class="site-footer">
       <div class="container footer-content">
         <p>&copy; <span data-current-year></span> Farid Nurulu</p>
@@ -49,6 +136,8 @@
     </footer>
     <script src="js/main.js"></script>
     <script src="js/animations.js"></script>
+    <script src="js/resume-data.js"></script>
+    <script src="js/stages.js"></script>
     <script src="js/game.js"></script>
   </body>
 </html>

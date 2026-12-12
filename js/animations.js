@@ -60,6 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
     window.requestAnimationFrame(animate);
   }
 
+  window.PortfolioScramble = scrambleText;
+
   document.querySelectorAll("[data-scramble]").forEach((element) => {
     element.dataset.text = element.textContent;
   });
