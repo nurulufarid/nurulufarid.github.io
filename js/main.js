@@ -1,0 +1,29 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const page = document.body.dataset.page;
+  const activeLink = document.querySelector(`[data-nav="${page}"]`);
+  const navToggle = document.querySelector(".nav-toggle");
+  const navLinks = document.querySelector(".nav-links");
+  const year = document.querySelector("[data-current-year]");
+
+  if (activeLink) {
+    activeLink.setAttribute("aria-current", "page");
+  }
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+});
